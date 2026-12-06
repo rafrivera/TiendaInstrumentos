@@ -7,17 +7,19 @@ public abstract class Instrumento {
     private String modelo;
     private double precio;
     private int stock;
+    private String estado;
 
     public Instrumento() {
     }
 
-    public Instrumento(String codigo, String descripcion, Marca marca, String modelo, double precio, int stock) {
+    public Instrumento(String codigo, String descripcion, Marca marca, String modelo, double precio, int stock, String estado) {
         this.codigo = codigo;
         this.descripcion = descripcion;
         this.marca = marca;
         this.modelo = modelo;
         this.precio = precio;
         this.stock = stock;
+        this.estado = estado;
     }
 
     public String getCodigo() {
@@ -60,6 +62,13 @@ public abstract class Instrumento {
     }
     public void setStock(int stock) {
         this.stock = stock;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
 
     public abstract double calcularCostoMantencion();
