@@ -1,0 +1,46 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B2B524A1-9C77-252D-494B-C27A1F9AA9A4" name="ESTADO">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:06:33 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<ordsAlias>table_9</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_estado" id="BB49C20C-EA73-8669-EE44-4707B8B1C8BD">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:07:33 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_estado" id="FCFD9912-23E7-BA99-34A2-696493D105F5">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:07:33 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="C43EC9CB-0B45-2511-20C2-01B8822D9F6F" name="ESTADO_PK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:07:33 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BB49C20C-EA73-8669-EE44-4707B8B1C8BD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="2B196D7C-C776-C410-D167-5C77C9CC3449" containerWithKeyObject="C17B8EAB-86F8-2C7D-EA8E-C0763E7FC685" localFKIndex="9E281255-56AA-4140-E128-4665A170F3D4" name="VIENTO_AFINACION_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:53:18 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<referredTableLongName>AFINACION</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>E4DC8575-A8D4-DDFE-7CF8-1C96ED547E11</referredTableID>
+<keyObject>B779D46E-C005-E5F3-CB1F-0DAEA688FDCC</keyObject>
+<referredKeyID>B779D46E-C005-E5F3-CB1F-0DAEA688FDCC</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_afinacion</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

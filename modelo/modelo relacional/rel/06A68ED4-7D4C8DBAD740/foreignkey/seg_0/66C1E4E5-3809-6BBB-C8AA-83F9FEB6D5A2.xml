@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="66C1E4E5-3809-6BBB-C8AA-83F9FEB6D5A2" containerWithKeyObject="A7B3CD90-E9A3-B2A1-6B4A-70C32E7C0B10" localFKIndex="E8FB45D8-4EF9-48E9-3878-AA01E371CCBC" name="PERCUSION_MATERIAL_PARCHE_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:09:25 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<referredTableLongName>MATERIAL_PARCHE</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>1F2BC8A6-D575-E5A6-C3BF-070840D494A7</referredTableID>
+<keyObject>6118AFFE-F0F8-0D73-850B-3DFA883C957E</keyObject>
+<referredKeyID>6118AFFE-F0F8-0D73-850B-3DFA883C957E</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_material_parche</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

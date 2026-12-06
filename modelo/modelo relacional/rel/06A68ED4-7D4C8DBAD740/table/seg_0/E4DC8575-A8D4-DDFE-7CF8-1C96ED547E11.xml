@@ -1,0 +1,46 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E4DC8575-A8D4-DDFE-7CF8-1C96ED547E11" name="AFINACION">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:51:58 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<ordsAlias>table_7</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_afinacion" id="697045C2-4ACF-EA97-C801-3B5806D9A272">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:53:14 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_afinacion" id="E4B9C62A-7316-560E-131C-24D94C751C43">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:53:14 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="B779D46E-C005-E5F3-CB1F-0DAEA688FDCC" name="AFINACION_PK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:53:14 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="697045C2-4ACF-EA97-C801-3B5806D9A272"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

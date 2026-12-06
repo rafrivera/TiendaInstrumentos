@@ -1,0 +1,46 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="1F2BC8A6-D575-E5A6-C3BF-070840D494A7" name="MATERIAL_PARCHE">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:08:55 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<ordsAlias>table_10</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_material_parche" id="8F6F362D-CAD9-F67E-B533-239CFD0FBBC4">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:09:21 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_material_parche" id="C32B585D-7E9F-0AFA-3BB9-588B0322B506">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:09:21 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="6118AFFE-F0F8-0D73-850B-3DFA883C957E" name="MATERIAL_PARCHE_PK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:09:21 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8F6F362D-CAD9-F67E-B533-239CFD0FBBC4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

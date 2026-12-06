@@ -1,0 +1,46 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E36E0218-B490-EA90-BD64-90074FA5022D" name="MARCA">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:25:16 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<ordsAlias>table_2</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_marca" id="CB2EF3DD-FFCE-8C8E-2267-25F7CF526C4B">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:26:11 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_marca" id="79984CF9-9EAF-1DDE-CD57-255BD661D810">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:26:11 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BDBA1623-FA04-6E38-F42D-3AADD5569700" name="MARCA_PK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:26:11 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CB2EF3DD-FFCE-8C8E-2267-25F7CF526C4B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

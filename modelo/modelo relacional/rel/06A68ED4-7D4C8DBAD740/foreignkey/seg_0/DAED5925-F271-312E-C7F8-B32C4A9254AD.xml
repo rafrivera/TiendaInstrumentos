@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="DAED5925-F271-312E-C7F8-B32C4A9254AD" containerWithKeyObject="C17B8EAB-86F8-2C7D-EA8E-C0763E7FC685" localFKIndex="258ADE0C-48FD-A999-0539-46148E79C32D" name="VIENTO_MATERIAL_CUERPO_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:54:55 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<referredTableLongName>MATERIAL_CUERPO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>0198A35C-832E-4AD5-26CE-E0D01AFC8476</referredTableID>
+<keyObject>E9E6C6E6-D8DE-7804-B63F-5098607548D6</keyObject>
+<referredKeyID>E9E6C6E6-D8DE-7804-B63F-5098607548D6</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_material_cuerpo</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

@@ -1,0 +1,96 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="A7B3CD90-E9A3-B2A1-6B4A-70C32E7C0B10" name="PERCUSION">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:28:58 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<ordsAlias>table_5</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="INSTRUMENTO_codigo" id="C2B0D0B2-FCA9-87F4-F3A7-C161CC848A14">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:30:26 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="23F59C16-1416-0865-D66C-79E2BBB37DB9" referredColumn="A1A6ACE9-5EC2-F2F0-8056-52739547ED09"/>
+</associations>
+</Column>
+<Column name="es_afinable" id="4DBDE4BA-EC18-C30D-1615-F251991FCC8D">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:30:22 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="MATERIAL_PARCHE_id_material_parche" id="A10DE090-E205-73AC-3225-97628AF77F3E">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:09:25 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="66C1E4E5-3809-6BBB-C8AA-83F9FEB6D5A2" referredColumn="8F6F362D-CAD9-F67E-B533-239CFD0FBBC4"/>
+</associations>
+</Column>
+<Column name="incluye_baquetas" id="7FF220AE-11BF-E335-69AE-F82C8B9DBC20">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:30:22 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="9DE40EB3-A293-50D1-F985-812D32841092" name="PERCUSION_PK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:30:22 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C2B0D0B2-FCA9-87F4-F3A7-C161CC848A14"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="7C19D367-11AD-AC82-4F15-E3C85AE6FD65" name="PERCUSION_INSTRUMENTO_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:30:26 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C2B0D0B2-FCA9-87F4-F3A7-C161CC848A14"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E8FB45D8-4EF9-48E9-3878-AA01E371CCBC" name="PERCUSION_MATERIAL_PARCHE_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:09:25 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A10DE090-E205-73AC-3225-97628AF77F3E"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,46 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="3F884170-AE7B-FA08-FDBB-5A01654188E7" name="TIPO_MADERA">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:27:47 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<ordsAlias>table_4</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_tipo_madera" id="453D72F4-81E6-57C4-BBD9-AC7FB2791B59">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:28:12 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_tipo_madera" id="3551D9A2-9599-54A2-0774-E60474667F0A">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:28:12 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="AB966D57-A403-810B-5287-D85AF851804D" name="TIPO_MADERA_PK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:28:12 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="453D72F4-81E6-57C4-BBD9-AC7FB2791B59"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

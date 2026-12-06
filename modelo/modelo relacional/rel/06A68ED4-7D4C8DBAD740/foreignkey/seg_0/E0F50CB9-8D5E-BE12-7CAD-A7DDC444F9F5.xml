@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="E0F50CB9-8D5E-BE12-7CAD-A7DDC444F9F5" containerWithKeyObject="4E224BA9-0275-6027-4C93-EE2842C05262" localFKIndex="017C1D72-6B79-69C9-F537-3C68537E99F9" name="CUERDA_INSTRUMENTO_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:28:38 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<referredTableLongName>INSTRUMENTO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>1E36FD0E-847C-1530-C23A-F53C3A515EAF</referredTableID>
+<keyObject>A9D001B8-B6C9-1D3D-04A8-266FEB93D0B1</keyObject>
+<referredKeyID>A9D001B8-B6C9-1D3D-04A8-266FEB93D0B1</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>codigo</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

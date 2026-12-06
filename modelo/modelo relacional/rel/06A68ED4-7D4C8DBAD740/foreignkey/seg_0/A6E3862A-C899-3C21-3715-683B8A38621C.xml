@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="A6E3862A-C899-3C21-3715-683B8A38621C" containerWithKeyObject="1E36FD0E-847C-1530-C23A-F53C3A515EAF" localFKIndex="992678A0-CC51-7CD6-6BF4-ED49C84742AD" name="INSTRUMENTO_ESTADO_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 18:07:50 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<referredTableLongName>ESTADO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>B2B524A1-9C77-252D-494B-C27A1F9AA9A4</referredTableID>
+<keyObject>C43EC9CB-0B45-2511-20C2-01B8822D9F6F</keyObject>
+<referredKeyID>C43EC9CB-0B45-2511-20C2-01B8822D9F6F</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_estado</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

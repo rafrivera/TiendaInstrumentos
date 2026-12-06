@@ -1,0 +1,46 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="0198A35C-832E-4AD5-26CE-E0D01AFC8476" name="MATERIAL_CUERPO">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:53:29 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<ordsAlias>table_8</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_material_cuerpo" id="AC626143-DF50-8B17-C929-E5929A26FEDF">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:54:53 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="material_cuerpo" id="1F259676-14AC-A497-B0C9-5ABEC3CD38BD">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:54:53 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>40,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="E9E6C6E6-D8DE-7804-B63F-5098607548D6" name="MATERIAL_CUERPO_PK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:54:53 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="AC626143-DF50-8B17-C929-E5929A26FEDF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

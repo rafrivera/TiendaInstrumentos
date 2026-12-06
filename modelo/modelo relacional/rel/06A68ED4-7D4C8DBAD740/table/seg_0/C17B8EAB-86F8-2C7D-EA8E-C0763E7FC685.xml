@@ -1,0 +1,109 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="C17B8EAB-86F8-2C7D-EA8E-C0763E7FC685" name="VIENTO">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:50:57 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<ordsAlias>table_6</ordsAlias>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="INSTRUMENTO_codigo" id="C61DDCEC-5BFB-B25A-4AE3-383359E57AFC">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:51:47 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="56AA560A-5B7A-D9BB-1272-0E13F9029202" referredColumn="A1A6ACE9-5EC2-F2F0-8056-52739547ED09"/>
+</associations>
+</Column>
+<Column name="MATERIAL_CUERPO_id_material_cuerpo" id="45188262-370D-1F51-04D1-D27CCD58DEC6">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:54:55 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="DAED5925-F271-312E-C7F8-B32C4A9254AD" referredColumn="AC626143-DF50-8B17-C929-E5929A26FEDF"/>
+</associations>
+</Column>
+<Column name="AFINACION_id_afinacion" id="3D9C54FB-1CF5-23DB-61E4-2B001528CF3C">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:53:18 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="2B196D7C-C776-C410-D167-5C77C9CC3449" referredColumn="697045C2-4ACF-EA97-C801-3B5806D9A272"/>
+</associations>
+</Column>
+<Column name="incluye_boquilla" id="2E0CF421-5C9F-822B-65F7-A23C1B8A4465">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:51:40 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="784410CA-EC44-4D99-3E74-89E915E75162" name="VIENTO_PK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:51:53 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C61DDCEC-5BFB-B25A-4AE3-383359E57AFC"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3391EFFD-AF89-40A6-76EB-D9A3C4AF7996" name="VIENTO_INSTRUMENTO_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:51:47 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C61DDCEC-5BFB-B25A-4AE3-383359E57AFC"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9E281255-56AA-4140-E128-4665A170F3D4" name="VIENTO_AFINACION_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:53:18 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3D9C54FB-1CF5-23DB-61E4-2B001528CF3C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="258ADE0C-48FD-A999-0539-46148E79C32D" name="VIENTO_MATERIAL_CUERPO_FK">
+<createdBy>Rafael</createdBy>
+<createdTime>2026-12-06 17:54:55 UTC</createdTime>
+<ownerDesignName>modelo relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="45188262-370D-1F51-04D1-D27CCD58DEC6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
