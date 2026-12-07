@@ -177,7 +177,7 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
             } else if (i instanceof Viento) {
                 Viento v = (Viento) i;
 
-                String sqlViento = "INSERT INTO percusion (fk_codigo, fk_id_material_cuerpo, fk_id_afinacion, incluye_boquilla) VALUES (?, ?, ?, ?)";
+                String sqlViento = "INSERT INTO viento (fk_codigo, fk_id_material_cuerpo, fk_id_afinacion, incluye_boquilla) VALUES (?, ?, ?, ?)";
 
                 try (PreparedStatement psViento = con.prepareStatement(sqlViento)) {
 
@@ -200,7 +200,82 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
 
     @Override
     public void actualizar(Instrumento i) throws PersistenciaException{
+        String sqlInstrumento = "UPDATE instrumento SET descripcion = ?, fk_id_marca = ?, modelo = ?, precio = ?, stock = ?, fk_id_estado = ? WHERE codigo = ?";
 
+        try (Connection con = DatabaseConection.getConnection();
+             PreparedStatement psInstrumento = con.prepareStatement(sqlInstrumento)) {
+
+            psInstrumento.setString(1, i.getDescripcion());
+            psInstrumento.setInt(2, i.getMarca().getIdMarca());
+            psInstrumento.setString(3, i.getModelo());
+            psInstrumento.setDouble(4, i.getPrecio());
+            psInstrumento.setInt(5, i.getStock());
+            psInstrumento.setInt(6, i.getEstado().getIdEstado());
+
+            psInstrumento.setString(7, i.getCodigo());
+
+            psInstrumento.executeUpdate();
+
+            if (i instanceof Cuerda) {
+                Cuerda c = (Cuerda) i;
+
+                String sqlCuerda = "UPDATE cuerda SET cantidad_cuerdas = ?, es_electrico = ?, fk_id_tipo_madera = ? WHERE fk_codigo = ?";
+
+                try (PreparedStatement psCuerda = con.prepareStatement(sqlCuerda)) {
+
+                    psCuerda.setInt(1, c.getCantidadCuerdas());
+                    psCuerda.setBoolean(2, c.isEsElectrico());
+                    psCuerda.setInt(3, c.getTipoMadera().getIdTipoMadera());
+
+                    psCuerda.setString(4, c.getCodigo());
+
+                    psCuerda.executeUpdate();
+
+                } catch (SQLException e) {
+                    throw new PersistenciaException("Hubo un error al actualizar el instrumento de cuerda", e);
+                }
+
+            } else if (i instanceof Percusion) {
+                Percusion p = (Percusion) i;
+
+                String sqlPercusion = "UPDATE percusion SET es_afinable = ?, fk_id_material_parche = ?, incluye_baquetas = ? WHERE fk_codigo = ?";
+
+                try (PreparedStatement psPercusion = con.prepareStatement(sqlPercusion)) {
+
+                    psPercusion.setBoolean(1, p.isEsAfinable());
+                    psPercusion.setInt(2, p.getMaterialParche().getIdMaterialParche());
+                    psPercusion.setBoolean(3, p.isIncluyeBaquetas());
+
+                    psPercusion.setString(4, p.getCodigo());
+
+                    psPercusion.executeUpdate();
+
+                } catch (SQLException e) {
+                    throw new PersistenciaException("Hubo un error al actualizar el instrumento de percusion", e);
+                }
+
+            } else if (i instanceof Viento) {
+                Viento v = (Viento) i;
+
+                String sqlViento = "UPDATE viento SET fk_id_material_cuerpo = ?, fk_id_afinacion = ?, incluye_boquilla = ? WHERE fk_codigo = ?";
+
+                try (PreparedStatement psViento = con.prepareStatement(sqlViento)) {
+
+                    psViento.setInt(1, v.getMaterialCuerpo().getIdMaterialCuerpo());
+                    psViento.setInt(2, v.getAfinacion().getIdAfinacion());
+                    psViento.setBoolean(3, v.isIncluyeBoquilla());
+
+                    psViento.setString(4, v.getCodigo());
+
+                    psViento.executeUpdate();
+
+                } catch (SQLException e) {
+                    throw new PersistenciaException("Hubo un error al actualizar el instrumento de viento", e);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Hubo un error al actualizar el instrumento.", e);
+        }
     }
 
     @Override
@@ -213,7 +288,7 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
             if (i instanceof Cuerda) {
                 Cuerda c = (Cuerda) i;
 
-                String sqlCuerda = "DELETE FROM cuerda WHERE codigo = ?";
+                String sqlCuerda = "DELETE FROM cuerda WHERE fk_codigo = ?";
 
                 try (PreparedStatement psCuerda = con.prepareStatement(sqlCuerda)) {
 
@@ -228,7 +303,7 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
             } else if (i instanceof Percusion) {
                 Percusion p = (Percusion) i;
 
-                String sqlPercusion = "DELETE FROM percusion WHERE codigo = ?";
+                String sqlPercusion = "DELETE FROM percusion WHERE fk_codigo = ?";
 
                 try (PreparedStatement psPercusion = con.prepareStatement(sqlPercusion)) {
 
@@ -243,7 +318,7 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
             } else if (i instanceof Viento) {
                 Viento v = (Viento) i;
 
-                String sqlViento = "DELETE FROM viento WHERE codigo = ?";
+                String sqlViento = "DELETE FROM viento WHERE fk_codigo = ?";
 
                 try (PreparedStatement psViento = con.prepareStatement(sqlViento)) {
 
@@ -259,6 +334,8 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
             psInstrumento.setString(1, i.getCodigo());
 
             psInstrumento.executeUpdate();
+
+            // PENDIENTE LANZAR ERROR SI NO SE ENCONTRÓ LA FILAAAAAAAAAAAAA!!!!!!!!!!!!
 
         } catch (SQLException e) {
             throw new PersistenciaException("Hubo un error al eliminar el instrumento.", e);
