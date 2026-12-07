@@ -177,3 +177,18 @@ INSERT INTO percusion (fk_codigo, es_afinable, fk_id_material_parche, incluye_ba
 ('P-0001', TRUE, 2, TRUE),
 ('P-0002', TRUE, 1, FALSE);
 	
+
+
+--- CONSULTAS
+-- cargar()
+SELECT i.codigo, i.descripcion, i.modelo, i.precio, i.stock, i.fk_id_estado,
+		m.id_marca, m.nombre_marca,
+		v.fk_codigo AS cod_cuerda, v.fk_id_material_cuerpo, v.fk_id_afinacion, v.incluye_boquilla,
+		p.fk_codigo AS cod_percusion, p.es_afinable, p.fk_id_material_parche, p.incluye_baquetas,
+		c.fk_codigo AS cod_cuerda, c.cantidad_cuerdas, c.es_electrico, c.fk_id_tipo_madera
+FROM instrumento i
+JOIN marca m ON i.fk_id_marca = m.id_marca
+LEFT JOIN viento v ON i.codigo = v.fk_codigo
+LEFT JOIN percusion p ON i.codigo = p.fk_codigo
+LEFT JOIN cuerda c ON i.codigo = c.fk_codigo
+ORDER BY i.codigo;

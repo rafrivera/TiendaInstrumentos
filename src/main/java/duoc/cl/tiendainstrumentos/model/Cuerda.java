@@ -3,13 +3,13 @@ package duoc.cl.tiendainstrumentos.model;
 public class Cuerda extends Instrumento implements Descontable{
     private int cantidadCuerdas;
     private boolean esElectrico;
-    private String tipoMadera;
+    private TipoMadera tipoMadera;
 
     public Cuerda() {
     }
 
-    public Cuerda(String codigo, String descripcion, Marca marca, String modelo, double precio, int stock, int cantidadCuerdas, boolean esElectrico, String tipoMadera) {
-        super(codigo, descripcion, marca, modelo, precio, stock);
+    public Cuerda(String codigo, String descripcion, Marca marca, String modelo, double precio, int stock, EstadoInstrumento estado, int cantidadCuerdas, boolean esElectrico, TipoMadera tipoMadera) {
+        super(codigo, descripcion, marca, modelo, precio, stock, estado);
         this.cantidadCuerdas = cantidadCuerdas;
         this.esElectrico = esElectrico;
         this.tipoMadera = tipoMadera;
@@ -29,10 +29,10 @@ public class Cuerda extends Instrumento implements Descontable{
         this.esElectrico = esElectrico;
     }
 
-    public String getTipoMadera() {
+    public TipoMadera getTipoMadera() {
         return tipoMadera;
     }
-    public void setTipoMadera(String tipoMadera) {
+    public void setTipoMadera(TipoMadera tipoMadera) {
         this.tipoMadera = tipoMadera;
     }
 

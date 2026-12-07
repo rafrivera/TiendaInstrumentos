@@ -1,30 +1,31 @@
 package duoc.cl.tiendainstrumentos.model;
 
 public class Viento extends Instrumento {
-    private String materialCuerpo;
-    private String afinacion;
+    private MaterialCuerpo materialCuerpo;
+    private Afinacion afinacion;
     private boolean incluyeBoquilla;
 
     public Viento() {
     }
 
-    public Viento(String materialCuerpo, String afinacion, boolean incluyeBoquilla) {
+    public Viento(String codigo, String descripcion, Marca marca, String modelo, double precio, int stock, EstadoInstrumento estado, MaterialCuerpo materialCuerpo, Afinacion afinacion, boolean incluyeBoquilla) {
+        super(codigo, descripcion, marca, modelo, precio, stock, estado);
         this.materialCuerpo = materialCuerpo;
         this.afinacion = afinacion;
         this.incluyeBoquilla = incluyeBoquilla;
     }
 
-    public String getMaterialCuerpo() {
+    public MaterialCuerpo getMaterialCuerpo() {
         return materialCuerpo;
     }
-    public void setMaterialCuerpo(String materialCuerpo) {
+    public void setMaterialCuerpo(MaterialCuerpo materialCuerpo) {
         this.materialCuerpo = materialCuerpo;
     }
 
-    public String getAfinacion() {
+    public Afinacion getAfinacion() {
         return afinacion;
     }
-    public void setAfinacion(String afinacion) {
+    public void setAfinacion(Afinacion afinacion) {
         this.afinacion = afinacion;
     }
 
@@ -37,7 +38,7 @@ public class Viento extends Instrumento {
 
     @Override
     public double calcularCostoMantencion() {
-        if (materialCuerpo.equals("Madera")) {
+        if (this.materialCuerpo == MaterialCuerpo.MADERA) {
             return 20000 + 5000;
         } else {
             return 20000;

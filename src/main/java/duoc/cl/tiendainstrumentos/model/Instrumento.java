@@ -7,12 +7,12 @@ public abstract class Instrumento {
     private String modelo;
     private double precio;
     private int stock;
-    private String estado;
+    private EstadoInstrumento estado;
 
     public Instrumento() {
     }
 
-    public Instrumento(String codigo, String descripcion, Marca marca, String modelo, double precio, int stock, String estado) {
+    public Instrumento(String codigo, String descripcion, Marca marca, String modelo, double precio, int stock, EstadoInstrumento estado) {
         this.codigo = codigo;
         this.descripcion = descripcion;
         this.marca = marca;
@@ -64,10 +64,10 @@ public abstract class Instrumento {
         this.stock = stock;
     }
 
-    public String getEstado() {
+    public EstadoInstrumento getEstado() {
         return estado;
     }
-    public void setEstado(String estado) {
+    public void setEstado(EstadoInstrumento estado) {
         this.estado = estado;
     }
 

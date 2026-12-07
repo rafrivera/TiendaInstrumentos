@@ -2,14 +2,14 @@ package duoc.cl.tiendainstrumentos.model;
 
 public class Percusion extends Instrumento implements Descontable{
     private boolean esAfinable;
-    private String materialParche;
+    private MaterialParche materialParche;
     private boolean incluyeBaquetas;
 
     public Percusion() {
     }
 
-    public Percusion(String codigo, String descripcion, Marca marca, String modelo, double precio, int stock, boolean esAfinable, String materialParche, boolean incluyeBaquetas) {
-        super(codigo, descripcion, marca, modelo, precio, stock);
+    public Percusion(String codigo, String descripcion, Marca marca, String modelo, double precio, int stock, EstadoInstrumento estado, boolean esAfinable, MaterialParche materialParche, boolean incluyeBaquetas) {
+        super(codigo, descripcion, marca, modelo, precio, stock, estado);
         this.esAfinable = esAfinable;
         this.materialParche = materialParche;
         this.incluyeBaquetas = incluyeBaquetas;
@@ -22,10 +22,10 @@ public class Percusion extends Instrumento implements Descontable{
         this.esAfinable = esAfinable;
     }
 
-    public String getMaterialParche() {
+    public MaterialParche getMaterialParche() {
         return materialParche;
     }
-    public void setMaterialParche(String materialParche) {
+    public void setMaterialParche(MaterialParche materialParche) {
         this.materialParche = materialParche;
     }
 
