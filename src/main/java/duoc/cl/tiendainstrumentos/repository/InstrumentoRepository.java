@@ -21,4 +21,8 @@ public final class InstrumentoRepository {
     public static void cargarInstrumentos() throws PersistenciaException {
         INSTRUMENTOS.setAll(DAO.cargar());
     }
+
+    public static void insertarInstrumento(Instrumento i) throws PersistenciaException {
+        DAO.insertar(i);
+    }
 }

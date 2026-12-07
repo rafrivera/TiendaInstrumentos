@@ -11,11 +11,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DatabaseInstrumentoDao implements InstrumentoDao {
+
+    @Override
     public List<Instrumento> cargar() throws PersistenciaException {
         List<Instrumento> listaInstrumentos = new ArrayList<>();
         String sql = "SELECT i.codigo, i.descripcion, i.modelo, i.precio, i.stock, i.fk_id_estado,\n" +
                 "\t\tm.id_marca, m.nombre_marca,\n" +
-                "\t\tv.fk_codigo AS cod_cuerda, v.fk_id_material_cuerpo, v.fk_id_afinacion, v.incluye_boquilla,\n" +
+                "\t\tv.fk_codigo AS cod_viento, v.fk_id_material_cuerpo, v.fk_id_afinacion, v.incluye_boquilla,\n" +
                 "\t\tp.fk_codigo AS cod_percusion, p.es_afinable, p.fk_id_material_parche, p.incluye_baquetas,\n" +
                 "\t\tc.fk_codigo AS cod_cuerda, c.cantidad_cuerdas, c.es_electrico, c.fk_id_tipo_madera\n" +
                 "FROM instrumento i\n" +
@@ -71,7 +73,7 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
                 } else if (rs.getString("cod_percusion") != null) {
 
                     boolean esAfinable = rs.getBoolean("es_afinable");
-                    MaterialParche materialParche = MaterialParche.fromId(rs.getInt("fk_material_parche"));
+                    MaterialParche materialParche = MaterialParche.fromId(rs.getInt("fk_id_material_parche"));
                     boolean incluyeBaquetas = rs.getBoolean("incluye_baquetas");
 
                     listaInstrumentos.add(new Percusion(
@@ -89,8 +91,8 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
 
                 } else if (rs.getString("cod_viento") != null) {
 
-                    MaterialCuerpo materialCuerpo = MaterialCuerpo.fromId(rs.getInt("fk_material_cuerpo"));
-                    Afinacion afinacion = Afinacion.fromId(rs.getInt("fk_afinacion"));
+                    MaterialCuerpo materialCuerpo = MaterialCuerpo.fromId(rs.getInt("fk_id_material_cuerpo"));
+                    Afinacion afinacion = Afinacion.fromId(rs.getInt("fk_id_afinacion"));
                     boolean incluyeBoquilla = rs.getBoolean("incluye_boquilla");
 
                     listaInstrumentos.add(new Viento(
@@ -114,5 +116,85 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
             e.printStackTrace();
             throw new PersistenciaException("Hubo un error al cargar los datos. Revise la conexión.", e);
         }
+
+        return listaInstrumentos;
+    }
+
+    @Override
+    public void insertar(Instrumento i) throws PersistenciaException {
+
+        String sqlInstrumento = "INSERT INTO instrumento (codigo, descripcion, fk_id_marca, modelo, precio, stock, fk_id_estado) VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection con = DatabaseConection.getConnection();
+        PreparedStatement psInstrumento = con.prepareStatement(sqlInstrumento)) {
+
+            psInstrumento.setString(1, i.getCodigo());
+            psInstrumento.setString(2, i.getDescripcion());
+            psInstrumento.setInt(3, i.getMarca().getIdMarca());
+            psInstrumento.setString(4, i.getModelo());
+            psInstrumento.setDouble(5, i.getPrecio());
+            psInstrumento.setInt(6, i.getStock());
+            psInstrumento.setInt(7, i.getEstado().getIdEstado());
+
+            psInstrumento.executeUpdate();
+
+            if (i instanceof Cuerda) {
+                Cuerda c = (Cuerda) i;
+
+                String sqlCuerda = "INSERT INTO cuerda (fk_codigo, cantidad_cuerdas, es_electrico, fk_id_tipo_madera) VALUES (?, ?, ?, ?)";
+
+                try (PreparedStatement psCuerda = con.prepareStatement(sqlCuerda)) {
+
+                    psCuerda.setString(1, c.getCodigo());
+                    psCuerda.setInt(2, c.getCantidadCuerdas());
+                    psCuerda.setBoolean(3, c.isEsElectrico());
+                    psCuerda.setInt(4, c.getTipoMadera().getIdTipoMadera());
+
+                    psCuerda.executeUpdate();
+
+                } catch (SQLException e) {
+                    throw new PersistenciaException("Hubo un error al insertar el instrumento de cuerda", e);
+                }
+
+            } else if (i instanceof Percusion) {
+                Percusion p = (Percusion) i;
+
+                String sqlPercusion = "INSERT INTO percusion (fk_codigo, es_afinable, fk_id_material_parche, incluye_baquetas) VALUES (?, ?, ?, ?)";
+
+                try (PreparedStatement psPercusion = con.prepareStatement(sqlPercusion)) {
+
+                    psPercusion.setString(1, p.getCodigo());
+                    psPercusion.setBoolean(2, p.isEsAfinable());
+                    psPercusion.setInt(3, p.getMaterialParche().getIdMaterialParche());
+                    psPercusion.setBoolean(4, p.isIncluyeBaquetas());
+
+                    psPercusion.executeUpdate();
+
+                } catch (SQLException e) {
+                    throw new PersistenciaException("Hubo un error al insertar el instrumento de percusion", e);
+                }
+
+            } else if (i instanceof Viento) {
+                Viento v = (Viento) i;
+
+                String sqlViento = "INSERT INTO percusion (fk_codigo, fk_id_material_cuerpo, fk_id_afinacion, incluye_boquilla) VALUES (?, ?, ?, ?)";
+
+                try (PreparedStatement psViento = con.prepareStatement(sqlViento)) {
+
+                    psViento.setString(1, v.getCodigo());
+                    psViento.setInt(2, v.getMaterialCuerpo().getIdMaterialCuerpo());
+                    psViento.setInt(3, v.getAfinacion().getIdAfinacion());
+                    psViento.setBoolean(4, v.isIncluyeBoquilla());
+
+                    psViento.executeUpdate();
+
+                } catch (SQLException e) {
+                    throw new PersistenciaException("Hubo un error al insertar el instrumento de viento", e);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Hubo un error al insertar el instrumento.", e);
+        }
+
     }
 }

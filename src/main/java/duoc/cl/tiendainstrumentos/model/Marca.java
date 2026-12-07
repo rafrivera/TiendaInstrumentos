@@ -1,28 +1,28 @@
 package duoc.cl.tiendainstrumentos.model;
 
 public class Marca {
-    private int id_marca;
-    private String nombre_marca;
+    private int idMarca;
+    private String nombreMarca;
 
     public Marca() {
     }
 
-    public Marca(int id_marca, String nombre_marca) {
-        this.id_marca = id_marca;
-        this.nombre_marca = nombre_marca;
+    public Marca(int idMarca, String nombreMarca) {
+        this.idMarca = idMarca;
+        this.nombreMarca = nombreMarca;
     }
 
-    public int getId_marca() {
-        return id_marca;
+    public int getIdMarca() {
+        return idMarca;
     }
-    public void setId_marca(int id_marca) {
-        this.id_marca = id_marca;
+    public void setIdMarca(int idMarca) {
+        this.idMarca = idMarca;
     }
 
-    public String getNombre_marca() {
-        return nombre_marca;
+    public String getNombreMarca() {
+        return nombreMarca;
     }
-    public void setNombre_marca(String nombre_marca) {
-        this.nombre_marca = nombre_marca;
+    public void setNombreMarca(String nombreMarca) {
+        this.nombreMarca = nombreMarca;
     }
 }
