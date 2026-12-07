@@ -197,4 +197,71 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
         }
 
     }
+
+    @Override
+    public void actualizar(Instrumento i) throws PersistenciaException{
+
+    }
+
+    @Override
+    public void eliminar(Instrumento i) throws PersistenciaException {
+        String sqlInstrumento = "DELETE FROM instrumento WHERE codigo = ?";
+
+        try (Connection con = DatabaseConection.getConnection();
+        PreparedStatement psInstrumento = con.prepareStatement(sqlInstrumento)) {
+
+            if (i instanceof Cuerda) {
+                Cuerda c = (Cuerda) i;
+
+                String sqlCuerda = "DELETE FROM cuerda WHERE codigo = ?";
+
+                try (PreparedStatement psCuerda = con.prepareStatement(sqlCuerda)) {
+
+                    psCuerda.setString(1, c.getCodigo());
+
+                    psCuerda.executeUpdate();
+
+                } catch (SQLException e) {
+                    throw new PersistenciaException("Hubo un error al eliinar el instrumento de cuerda", e);
+                }
+
+            } else if (i instanceof Percusion) {
+                Percusion p = (Percusion) i;
+
+                String sqlPercusion = "DELETE FROM percusion WHERE codigo = ?";
+
+                try (PreparedStatement psPercusion = con.prepareStatement(sqlPercusion)) {
+
+                    psPercusion.setString(1, p.getCodigo());
+
+                    psPercusion.executeUpdate();
+
+                } catch (SQLException e) {
+                    throw new PersistenciaException("Hubo un error al eliminar el instrumento de percusion", e);
+                }
+
+            } else if (i instanceof Viento) {
+                Viento v = (Viento) i;
+
+                String sqlViento = "DELETE FROM viento WHERE codigo = ?";
+
+                try (PreparedStatement psViento = con.prepareStatement(sqlViento)) {
+
+                    psViento.setString(1, v.getCodigo());
+
+                    psViento.executeUpdate();
+
+                } catch (SQLException e) {
+                    throw new PersistenciaException("Hubo un error al eliminar el instrumento de viento", e);
+                }
+            }
+
+            psInstrumento.setString(1, i.getCodigo());
+
+            psInstrumento.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Hubo un error al eliminar el instrumento.", e);
+        }
+    }
 }
