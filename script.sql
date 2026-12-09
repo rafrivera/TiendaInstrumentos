@@ -11,7 +11,7 @@ CREATE TABLE estado (
 );
 
 CREATE TABLE marca (
-	id_marca		INT,
+	id_marca		INT AUTO_INCREMENT,
 	nombre_marca	VARCHAR(30)		NOT NULL,
 	
 	CONSTRAINT pk_marca PRIMARY KEY (id_marca)
@@ -179,8 +179,9 @@ INSERT INTO percusion (fk_codigo, es_afinable, fk_id_material_parche, incluye_ba
 	
 
 
---- CONSULTAS
+-- CONSULTAS
 -- cargar()
+/*
 SELECT i.codigo, i.descripcion, i.modelo, i.precio, i.stock, i.fk_id_estado,
 		m.id_marca, m.nombre_marca,
 		v.fk_codigo AS cod_cuerda, v.fk_id_material_cuerpo, v.fk_id_afinacion, v.incluye_boquilla,
@@ -192,3 +193,4 @@ LEFT JOIN viento v ON i.codigo = v.fk_codigo
 LEFT JOIN percusion p ON i.codigo = p.fk_codigo
 LEFT JOIN cuerda c ON i.codigo = c.fk_codigo
 ORDER BY i.codigo;
+ */

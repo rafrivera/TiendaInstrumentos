@@ -25,4 +25,12 @@ public final class InstrumentoRepository {
     public static void insertarInstrumento(Instrumento i) throws PersistenciaException {
         DAO.insertar(i);
     }
+
+    public static void actualizarInstrumento(Instrumento i) throws PersistenciaException {
+        DAO.actualizar(i);
+    }
+
+    public static void eliminarInstrumento(Instrumento i) throws PersistenciaException {
+        DAO.eliminar(i);
+    }
 }
