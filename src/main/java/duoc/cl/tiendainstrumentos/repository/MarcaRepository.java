@@ -7,7 +7,7 @@ import duoc.cl.tiendainstrumentos.model.Marca;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-public class MarcaRepository {
+public final class MarcaRepository {
     private static final MarcaDao DAO = new DatabaseMarcaDao();
     private static final ObservableList<Marca> MARCAS = FXCollections.observableArrayList();
 
@@ -22,7 +22,7 @@ public class MarcaRepository {
         MARCAS.setAll(DAO.cargar());
     }
 
-    public static void insertarMarca(String nombreMarca) {
-        DAO.insertar(nombreMarca);
+    public static Marca insertarMarca(String nombreMarca) {
+        return DAO.insertar(nombreMarca);
     }
 }

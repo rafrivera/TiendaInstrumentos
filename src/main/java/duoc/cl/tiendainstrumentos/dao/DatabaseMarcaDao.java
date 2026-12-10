@@ -51,14 +51,15 @@ public class DatabaseMarcaDao implements MarcaDao {
             try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
                 if (generatedKeys.next()) {
                     int nuevoId = generatedKeys.getInt(1);
+
                     return new Marca(nuevoId, nombreMarca);
+                } else {
+                    throw new PersistenciaException("No se pudo obtener el ID de la marca");
                 }
             }
 
         } catch (SQLException e) {
             throw new PersistenciaException("Hubo un error al insertar la marca", e);
         }
-
-        return null;
     }
 }

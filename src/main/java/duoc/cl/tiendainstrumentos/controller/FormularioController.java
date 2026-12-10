@@ -1,22 +1,27 @@
 package duoc.cl.tiendainstrumentos.controller;
 
+import duoc.cl.tiendainstrumentos.dao.InstrumentoInvalidoException;
+import duoc.cl.tiendainstrumentos.dao.PersistenciaException;
 import duoc.cl.tiendainstrumentos.model.*;
-import javafx.collections.FXCollections;
+import duoc.cl.tiendainstrumentos.repository.InstrumentoRepository;
+import duoc.cl.tiendainstrumentos.repository.MarcaRepository;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
 
 public class FormularioController {
     @FXML private ComboBox cmbTipo;
 
     @FXML private TextField txtCodigo;
-    @FXML private ComboBox cmbMarca;
+    @FXML private ComboBox<Marca> cmbMarca;
     @FXML private TextField txtMarca;
     @FXML private TextField txtModelo;
 
     @FXML private TextField txtPrecio;
     @FXML private TextField txtStock;
-    @FXML private ComboBox cmbEstado;
+    @FXML private ComboBox<EstadoInstrumento> cmbEstado;
 
     @FXML private TextArea txtDescripcion;
 
@@ -25,16 +30,16 @@ public class FormularioController {
     // CUERDA
     @FXML private TextField txtCantidadCuerdas;
     @FXML private CheckBox chkElectrico;
-    @FXML private ComboBox cmbTipoMadera;
+    @FXML private ComboBox<TipoMadera> cmbTipoMadera;
 
     // VIENTO
-    @FXML private ComboBox cmbMaterialCuerpo;
-    @FXML private ComboBox cmbAfinacion;
+    @FXML private ComboBox<MaterialCuerpo> cmbMaterialCuerpo;
+    @FXML private ComboBox<Afinacion> cmbAfinacion;
     @FXML private CheckBox chkBoquilla;
 
     // PERCUSION
     @FXML private CheckBox chkAfinable;
-    @FXML private ComboBox cmbMaterialParche;
+    @FXML private ComboBox<MaterialParche> cmbMaterialParche;
     @FXML private CheckBox chkBaquetas;
 
     // PANELES PARA CADA TIPO DE INSTRUMENTO
@@ -63,32 +68,19 @@ public class FormularioController {
 
         // Muestra las diferentes opciones para cada ComboBox
         cmbEstado.getItems().setAll(
-                EstadoInstrumento.DISPONIBLE.toString(),
-                EstadoInstrumento.EN_MANTENCION.toString(),
-                EstadoInstrumento.VENDIDO.toString()
+                EstadoInstrumento.values()
         );
         cmbTipoMadera.getItems().setAll(
-                TipoMadera.CAOBA.toString(),
-                TipoMadera.ARCE.toString(),
-                TipoMadera.ABETO.toString(),
-                TipoMadera.PALO_ROSA.toString()
+                TipoMadera.values()
         );
         cmbMaterialCuerpo.getItems().setAll(
-                MaterialCuerpo.MADERA.toString(),
-                MaterialCuerpo.METAL.toString(),
-                MaterialCuerpo.PLASTICO.toString(),
-                MaterialCuerpo.PLATA.toString()
+                MaterialCuerpo.values()
         );
         cmbAfinacion.getItems().setAll(
-                Afinacion.DO.toString(),
-                Afinacion.SI_BEMOL.toString(),
-                Afinacion.MI_BEMOL.toString(),
-                Afinacion.FA.toString()
+                Afinacion.values()
         );
         cmbMaterialParche.getItems().setAll(
-                MaterialParche.CUERO.toString(),
-                MaterialParche.SINTETICO.toString(),
-                MaterialParche.KEVLAR.toString()
+                MaterialParche.values()
         );
 
         // Manejo del toggle de la marca
@@ -97,11 +89,166 @@ public class FormularioController {
 
         txtMarca.setVisible(false);
 
+        cargarMarcas();
+
     }
 
     @FXML
-    private void insertarInstrumento() {
+    private void insertarInstrumento() throws InstrumentoInvalidoException {
 
+        try {
+            String codigo = txtCodigo.getText() == null ? "" : txtCodigo.getText().trim();
+            Marca marca = obtenerMarcaSeleccionada();
+            String modelo = txtModelo.getText() == null ? "" : txtModelo.getText().trim();
+            String precioTexto = txtPrecio.getText() == null ? "" : txtPrecio.getText().trim();
+            String stockTexto = txtStock.getText() == null ? "" : txtStock.getText().trim();
+            EstadoInstrumento estado = cmbEstado.getValue();
+
+            String descripcion = txtDescripcion.getText() == null ? "" : txtDescripcion.getText().trim();
+
+            if (codigo.length() != 6) {
+                txtCodigo.requestFocus();
+                throw new InstrumentoInvalidoException("El codigo debe tener el siguiente formato: X-XXXX");
+            }
+
+
+            if (modelo.isEmpty()) {
+                txtModelo.requestFocus();
+                throw new InstrumentoInvalidoException("El modelo no puede estar vacio");
+            }
+
+            double precio;
+            try {
+                precio = Double.parseDouble(precioTexto);
+            } catch (NumberFormatException e) {
+                throw new InstrumentoInvalidoException("El precio debe ser numerico. " + e.getMessage());
+            }
+            if (precio <= 0) {
+                txtPrecio.requestFocus();
+                throw new InstrumentoInvalidoException("El precio debe ser mayor a 0");
+            }
+
+            int stock;
+            try {
+                stock = Integer.parseInt(stockTexto);
+            } catch (NumberFormatException e) {
+                txtStock.requestFocus();
+                throw new InstrumentoInvalidoException("La cantidad de stock debe ser numerica. " + e.getMessage());
+            }
+            if (stock < 0) {
+                txtStock.requestFocus();
+                throw new InstrumentoInvalidoException("La cantidad de stock debe ser mayor o igual 0");
+            }
+
+            if (estado == null) {
+                cmbEstado.requestFocus();
+                throw new InstrumentoInvalidoException("Selecciona un estado");
+            }
+
+            if (descripcion.isEmpty()) {
+                txtDescripcion.requestFocus();
+                throw new InstrumentoInvalidoException("La descripcion no puede estar vacia");
+            }
+
+            if (cmbTipo.getValue().equals("Cuerda")) {
+                String cantidadCuerdasTexto = txtCantidadCuerdas.getText() == null ? "" : txtCantidadCuerdas.getText().trim();
+                boolean esElectrico = chkElectrico.isSelected();
+                TipoMadera tipoMadera = cmbTipoMadera.getValue();
+
+                int cantidadCuerdas;
+                try {
+                    cantidadCuerdas = Integer.parseInt(cantidadCuerdasTexto);
+                } catch (NumberFormatException e) {
+                    txtCantidadCuerdas.requestFocus();
+                    throw new InstrumentoInvalidoException("La cantidad de cuerdas debe ser numerica. " + e.getMessage());
+                }
+
+                if (tipoMadera == null) {
+                    cmbTipoMadera.requestFocus();
+                    throw new InstrumentoInvalidoException("Selecciona un tipo de madera");
+                }
+
+                Cuerda cuerda = new Cuerda(
+                        codigo,
+                        descripcion,
+                        marca,
+                        modelo,
+                        precio,
+                        stock,
+                        estado,
+                        cantidadCuerdas,
+                        esElectrico,
+                        tipoMadera
+                );
+
+                InstrumentoRepository.insertarInstrumento(cuerda);
+                InstrumentoRepository.cargarInstrumentos();
+
+
+            } else if (cmbTipo.getValue().equals("Viento")) {
+                MaterialCuerpo materialCuerpo = cmbMaterialCuerpo.getValue();
+                Afinacion afinacion = cmbAfinacion.getValue();
+                boolean incluyeBoquilla = chkBoquilla.isSelected();
+
+                if (materialCuerpo == null) {
+                    cmbMaterialCuerpo.requestFocus();
+                    throw new InstrumentoInvalidoException("Selecciona un material del cuerpo");
+                }
+
+                if (afinacion == null) {
+                    cmbAfinacion.requestFocus();
+                    throw new InstrumentoInvalidoException("Selecciona una afinación");
+                }
+
+                Viento viento = new Viento(
+                        codigo,
+                        descripcion,
+                        marca,
+                        modelo,
+                        precio,
+                        stock,
+                        estado,
+                        materialCuerpo,
+                        afinacion,
+                        incluyeBoquilla
+                );
+
+                InstrumentoRepository.insertarInstrumento(viento);
+                InstrumentoRepository.cargarInstrumentos();
+
+            } else if (cmbTipo.getValue().equals("Percusión")) {
+                boolean esAfinable = chkAfinable.isSelected();
+                MaterialParche materialParche = cmbMaterialParche.getValue();
+                boolean incluyeBaquetas = chkBaquetas.isSelected();
+
+                if (materialParche == null) {
+                    cmbMaterialParche.requestFocus();
+                    throw new InstrumentoInvalidoException("Selecciona un material del parche");
+                }
+
+                Percusion percusion = new Percusion(
+                        codigo,
+                        descripcion,
+                        marca,
+                        modelo,
+                        precio,
+                        stock,
+                        estado,
+                        esAfinable,
+                        materialParche,
+                        incluyeBaquetas
+                );
+
+                InstrumentoRepository.insertarInstrumento(percusion);
+                InstrumentoRepository.cargarInstrumentos();
+
+            }
+
+            cerrarVentana();
+
+        } catch (InstrumentoInvalidoException | PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
     }
 
     private void mostrarPanel(String tipoSeleccionado) {
@@ -160,4 +307,58 @@ public class FormularioController {
 
         }
     }
+
+    private void cargarMarcas() {
+        try {
+            MarcaRepository.cargarMarcas();
+            ObservableList<Marca> listaMarcas = MarcaRepository.getMARCA();
+
+            cmbMarca.setItems(listaMarcas);
+        } catch (PersistenciaException e) {
+            mostrarError("Hubo un error al cargar las marcas. " + e.getMessage());
+        }
+    }
+
+    private void mostrarError(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Valor inválido");
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
+
+    @FXML
+    private void cerrarVentana() {
+        Stage stage = (Stage) txtCodigo.getScene().getWindow();
+        stage.close();
+    }
+
+    private Marca obtenerMarcaSeleccionada() throws PersistenciaException {
+        if (!creandoNuevaMarca) {
+            Marca seleccionada = cmbMarca.getValue();
+
+            if (seleccionada == null) {
+                cmbMarca.requestFocus();
+                throw new InstrumentoInvalidoException("Selecciona una marca");
+            }
+
+            return seleccionada;
+        } else {
+            String nombreNuevaMarca = txtMarca.getText() == null ? "" : txtMarca.getText().trim();
+
+            if (nombreNuevaMarca.isEmpty()) {
+                throw new InstrumentoInvalidoException("La marca no puede estar vacia");
+            }
+
+            // revisa que la marca no esté en la lista de marcas
+            for (Marca m : MarcaRepository.getMARCA()) {
+                if (m.getNombreMarca().equalsIgnoreCase(nombreNuevaMarca)) {
+                    return m;
+                }
+            }
+
+            return MarcaRepository.insertarMarca(nombreNuevaMarca);
+        }
+    }
 }
+
