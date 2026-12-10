@@ -136,7 +136,10 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
             psInstrumento.setInt(6, i.getStock());
             psInstrumento.setInt(7, i.getEstado().getIdEstado());
 
-            psInstrumento.executeUpdate();
+            int filasInstrumento = psInstrumento.executeUpdate();
+            if (filasInstrumento == 0) {
+                throw new PersistenciaException("No se pudo registrar el instrumento base");
+            }
 
             if (i instanceof Cuerda) {
                 Cuerda c = (Cuerda) i;
@@ -150,7 +153,10 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
                     psCuerda.setBoolean(3, c.isEsElectrico());
                     psCuerda.setInt(4, c.getTipoMadera().getIdTipoMadera());
 
-                    psCuerda.executeUpdate();
+                    int filasCuerda = psCuerda.executeUpdate();
+                    if (filasCuerda == 0) {
+                        throw new PersistenciaException("No se pudo registrar el instrumento de cuerda");
+                    }
 
                 } catch (SQLException e) {
                     throw new PersistenciaException("Hubo un error al insertar el instrumento de cuerda", e);
@@ -168,7 +174,10 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
                     psPercusion.setInt(3, p.getMaterialParche().getIdMaterialParche());
                     psPercusion.setBoolean(4, p.isIncluyeBaquetas());
 
-                    psPercusion.executeUpdate();
+                    int filasPercusion = psPercusion.executeUpdate();
+                    if (filasPercusion == 0) {
+                        throw new PersistenciaException("No se pudo registrar el instrumento de percusion");
+                    }
 
                 } catch (SQLException e) {
                     throw new PersistenciaException("Hubo un error al insertar el instrumento de percusion", e);
@@ -186,7 +195,10 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
                     psViento.setInt(3, v.getAfinacion().getIdAfinacion());
                     psViento.setBoolean(4, v.isIncluyeBoquilla());
 
-                    psViento.executeUpdate();
+                    int filasViento = psViento.executeUpdate();
+                    if (filasViento == 0) {
+                        throw new PersistenciaException("No se pudo registrar el instrumento de viento");
+                    }
 
                 } catch (SQLException e) {
                     throw new PersistenciaException("Hubo un error al insertar el instrumento de viento", e);
@@ -214,7 +226,10 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
 
             psInstrumento.setString(7, i.getCodigo());
 
-            psInstrumento.executeUpdate();
+            int filasInstrumento = psInstrumento.executeUpdate();
+            if (filasInstrumento == 0) {
+                throw new PersistenciaException("No se pudo actualizar el instrumento base");
+            }
 
             if (i instanceof Cuerda) {
                 Cuerda c = (Cuerda) i;
@@ -229,7 +244,10 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
 
                     psCuerda.setString(4, c.getCodigo());
 
-                    psCuerda.executeUpdate();
+                    int filasCuerda = psCuerda.executeUpdate();
+                    if (filasCuerda == 0) {
+                        throw new PersistenciaException("No se pudo actualizar el instrumento de cuerda");
+                    }
 
                 } catch (SQLException e) {
                     throw new PersistenciaException("Hubo un error al actualizar el instrumento de cuerda", e);
@@ -248,7 +266,10 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
 
                     psPercusion.setString(4, p.getCodigo());
 
-                    psPercusion.executeUpdate();
+                    int filasPercusion = psPercusion.executeUpdate();
+                    if (filasPercusion == 0) {
+                        throw new PersistenciaException("No se pudo actualizar el instrumento de percusion");
+                    }
 
                 } catch (SQLException e) {
                     throw new PersistenciaException("Hubo un error al actualizar el instrumento de percusion", e);
@@ -267,7 +288,10 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
 
                     psViento.setString(4, v.getCodigo());
 
-                    psViento.executeUpdate();
+                    int filasViento = psViento.executeUpdate();
+                    if (filasViento == 0) {
+                        throw new PersistenciaException("No se pudo actualizar el instrumento de viento");
+                    }
 
                 } catch (SQLException e) {
                     throw new PersistenciaException("Hubo un error al actualizar el instrumento de viento", e);
@@ -297,7 +321,7 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
                     psCuerda.executeUpdate();
 
                 } catch (SQLException e) {
-                    throw new PersistenciaException("Hubo un error al eliinar el instrumento de cuerda", e);
+                    throw new PersistenciaException("Hubo un error al eliminar el instrumento de cuerda", e);
                 }
 
             } else if (i instanceof Percusion) {

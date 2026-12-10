@@ -66,15 +66,20 @@
                         <Label text="Codigo" />
                         <TextField fx:id="txtCodigo" prefHeight="26.0" prefWidth="128.0" GridPane.columnIndex="1" />
                         <Label text="Marca" GridPane.rowIndex="1" />
-                        <ComboBox fx:id="cmbMarca" prefWidth="150.0" promptText="Selecciona..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <TextField fx:id="txtModelo" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                         <Label text="Modelo" GridPane.rowIndex="2" />
-                        <Button mnemonicParsing="false" text="+" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                        <StackPane prefHeight="150.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                           <children>
+                              <ComboBox fx:id="cmbMarca" prefWidth="150.0" />
+                              <TextField fx:id="txtMarca" visible="false" />
+                           </children>
+                        </StackPane>
+                        <Button fx:id="btnToggleMarca" mnemonicParsing="false" onAction="#toggleMarca" text="+" GridPane.columnIndex="2" GridPane.rowIndex="1">
                            <font>
                               <Font name="System Bold" size="10.0" />
                            </font>
                            <GridPane.margin>
-                              <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
+                              <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
                            </GridPane.margin>
                         </Button>
                      </children>

@@ -11,6 +11,7 @@ public class FormularioController {
 
     @FXML private TextField txtCodigo;
     @FXML private ComboBox cmbMarca;
+    @FXML private TextField txtMarca;
     @FXML private TextField txtModelo;
 
     @FXML private TextField txtPrecio;
@@ -83,6 +84,12 @@ public class FormularioController {
                 MaterialParche.SINTETICO.toString(),
                 MaterialParche.KEVLAR.toString()
         );
+
+        // Manejo del toggle de la marca
+        cmbMarca.managedProperty().bind(cmbMarca.visibleProperty());
+        txtMarca.managedProperty().bind(txtMarca.visibleProperty());
+
+        txtMarca.setVisible(false);
 
     }
 
