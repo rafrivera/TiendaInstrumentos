@@ -42,6 +42,12 @@ public class FormularioController {
     @FXML private GridPane gpnViento;
     @FXML private GridPane gpnPercusion;
 
+    // BOTÓN PARA EL TOGGLE
+    @FXML private Button btnToggleMarca;
+
+    // por defecto se selecciona una marca ya existente
+    // por lo que creandoNuevaMarca queda en false
+    private boolean creandoNuevaMarca = false;
 
     @FXML
     private void initialize() {
@@ -130,6 +136,28 @@ public class FormularioController {
                     gpnPercusion.setManaged(true);
                 }
             }
+        }
+    }
+
+    @FXML
+    private void toggleMarca() {
+        // este es el toggle. invierte el valor booleano cada vez que se llama al metodo
+        creandoNuevaMarca = !creandoNuevaMarca;
+
+        if (creandoNuevaMarca) {
+
+            cmbMarca.setVisible(false);
+
+            txtMarca.setVisible(true);
+            txtMarca.clear();
+            btnToggleMarca.setText("×");
+
+        } else {
+
+            txtMarca.setVisible(false);
+            cmbMarca.setVisible(true);
+            btnToggleMarca.setText("+");
+
         }
     }
 }

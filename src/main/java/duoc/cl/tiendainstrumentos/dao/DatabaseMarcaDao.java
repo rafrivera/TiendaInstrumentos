@@ -58,5 +58,7 @@ public class DatabaseMarcaDao implements MarcaDao {
         } catch (SQLException e) {
             throw new PersistenciaException("Hubo un error al insertar la marca", e);
         }
+
+        return null;
     }
 }
