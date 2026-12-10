@@ -61,9 +61,27 @@ public class FormularioController {
 
         mostrarPanel(null);
 
+        // Manejo del prefijo del codigo
+        txtCodigo.setDisable(true);
+
         cmbTipo.setOnAction((e) -> {
             String tipo = cmbTipo.getSelectionModel().getSelectedItem().toString();
+
+            // Mostrar el panel según el tipo de instrumento
             mostrarPanel(tipo);
+
+            // Cambiar el prefijo según el tipo
+            if (tipo.isEmpty()) {
+                txtCodigo.setDisable(true);
+                txtCodigo.clear();
+            } else {
+                txtCodigo.setDisable(false);
+                switch (tipo) {
+                    case "Cuerda" -> configurarPrefijoCodigo("C-");
+                    case "Viento" -> configurarPrefijoCodigo("V-");
+                    case "Percusión" -> configurarPrefijoCodigo("P-");
+                }
+            }
         });
 
         // Muestra las diferentes opciones para cada ComboBox
@@ -82,6 +100,8 @@ public class FormularioController {
         cmbMaterialParche.getItems().setAll(
                 MaterialParche.values()
         );
+
+
 
         // Manejo del toggle de la marca
         cmbMarca.managedProperty().bind(cmbMarca.visibleProperty());
@@ -359,6 +379,27 @@ public class FormularioController {
 
             return MarcaRepository.insertarMarca(nombreNuevaMarca);
         }
+    }
+
+    // metodo para agregar el prefijo automaticamente
+    private void configurarPrefijoCodigo(String prefijo) {
+        txtCodigo.setTextFormatter(null); // importante para que no use el text formatter del tipo seleccionado anterior
+        txtCodigo.clear();
+        txtCodigo.setText(prefijo);
+
+        TextFormatter<String> formatter = new TextFormatter<>(change -> {
+            String nuevoTexto = change.getControlNewText();
+
+            if (!nuevoTexto.startsWith(prefijo)) {
+                return null;
+            }
+
+            return change;
+        });
+
+        txtCodigo.setTextFormatter(formatter);
+
+        txtCodigo.positionCaret(prefijo.length());
     }
 }
 
