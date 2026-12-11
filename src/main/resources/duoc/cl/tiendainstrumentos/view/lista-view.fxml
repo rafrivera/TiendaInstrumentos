@@ -38,8 +38,8 @@
    <bottom>
       <HBox alignment="CENTER" prefHeight="43.0" prefWidth="715.0" spacing="100.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" onAction="#insertarInstrumento" text="Insertar" />
-            <Button mnemonicParsing="false" text="Actualizar" />
+            <Button fx:id="btnInsertar" mnemonicParsing="false" onAction="#insertarInstrumento" text="Insertar" />
+            <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editarInstrumento" text="Editar" />
             <Button fx:id="btnEliminar" mnemonicParsing="false" text="Eliminar" />
          </children>
          <BorderPane.margin>

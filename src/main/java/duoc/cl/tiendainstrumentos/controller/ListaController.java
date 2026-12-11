@@ -1,5 +1,6 @@
 package duoc.cl.tiendainstrumentos.controller;
 
+import duoc.cl.tiendainstrumentos.dao.PersistenciaException;
 import duoc.cl.tiendainstrumentos.model.Instrumento;
 import duoc.cl.tiendainstrumentos.repository.InstrumentoRepository;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -9,14 +10,13 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class ListaController {
     @FXML private TableView<Instrumento> tblInstrumentos;
@@ -30,6 +30,9 @@ public class ListaController {
     @FXML private TableColumn<Instrumento, String> colEstado;
     @FXML private TableColumn<Instrumento, Double> colCostoMantencion;
 
+    // Botones para desabilitar en caso de estar sin conexión a la base de datos
+    @FXML private Button btnInsertar;
+    @FXML private Button btnEditar;
     @FXML private Button btnEliminar;
 
     InstrumentoRepository repo = new InstrumentoRepository();
@@ -61,15 +64,25 @@ public class ListaController {
         });
 
 
-        repo.cargarInstrumentos();
-        tblInstrumentos.setItems(repo.getINSTRUMENTOS());
+        try {
+            repo.cargarInstrumentos();
+            tblInstrumentos.setItems(repo.getINSTRUMENTOS());
+        } catch (PersistenciaException e) {
+            mostrarError("Revise la conexión a la base de datos. ");
+
+            tblInstrumentos.setPlaceholder(new Label("Sin conexión"));
+
+            btnInsertar.setDisable(true);
+            btnEditar.setDisable(true);
+            btnEliminar.setDisable(true);
+
+        }
     }
 
     /*
-    * este metodo abre una nueva ventana con formulario-view.fxml
+    * el siguiente metodo abre una nueva ventana con formulario-view.fxml
     * el cual sirve para crear un producto
      */
-
     @FXML
     private void insertarInstrumento(ActionEvent event) {
         try {
@@ -85,6 +98,45 @@ public class ListaController {
             nuevaVentana.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();
+            mostrarError("No se pudo abrir el formulario. " + e.getMessage());
         }
+    }
+
+    @FXML
+    private void editarInstrumento() {
+        Instrumento seleccionado = tblInstrumentos.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarError("Selecciona un instrumento para editar");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/duoc/cl/tiendainstrumentos/view/formulario-view.fxml"));
+            Parent root = loader.load();
+
+            // carga el isntrumento antes de abrir la ventana
+            FormularioController controller = loader.getController();
+            controller.setInstrumentoAEditar(seleccionado);
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Editar instrumento");
+            nuevaVentana.setScene(new Scene(root));
+
+            nuevaVentana.initModality(Modality.APPLICATION_MODAL);
+
+            nuevaVentana.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+            mostrarError("No se pudo abrir el formulario. " + e.getMessage());
+        }
+    }
+
+    private void mostrarError(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Ocurrió un error.");
+        alert.setContentText(mensaje);
+        alert.showAndWait();
     }
 }

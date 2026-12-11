@@ -1,6 +1,6 @@
 package duoc.cl.tiendainstrumentos.dao;
 
-import duoc.cl.tiendainstrumentos.database.DatabaseConection;
+import duoc.cl.tiendainstrumentos.database.DatabaseConnection;
 import duoc.cl.tiendainstrumentos.model.Marca;
 
 import java.sql.*;
@@ -14,7 +14,7 @@ public class DatabaseMarcaDao implements MarcaDao {
         List<Marca> listaMarcas = new ArrayList<>();
         String sql = "SELECT * FROM marca";
 
-        try (Connection con = DatabaseConection.getConnection();
+        try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()){
 
@@ -37,8 +37,8 @@ public class DatabaseMarcaDao implements MarcaDao {
     public Marca insertar(String nombreMarca) throws PersistenciaException {
         String sql = "INSERT INTO marca (nombre_marca) VALUES (?)";
 
-        try (Connection con = DatabaseConection.getConnection();
-        PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, nombreMarca);
 

@@ -1,6 +1,6 @@
 package duoc.cl.tiendainstrumentos.dao;
 
-import duoc.cl.tiendainstrumentos.database.DatabaseConection;
+import duoc.cl.tiendainstrumentos.database.DatabaseConnection;
 import duoc.cl.tiendainstrumentos.model.*;
 
 import java.sql.Connection;
@@ -27,9 +27,9 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
                 "LEFT JOIN cuerda c ON i.codigo = c.fk_codigo\n" +
                 "ORDER BY i.codigo;";
 
-        try (Connection con = DatabaseConection.getConnection();
-        PreparedStatement ps = con.prepareStatement(sql);
-        ResultSet rs = ps.executeQuery()) {
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
 
@@ -125,8 +125,8 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
 
         String sqlInstrumento = "INSERT INTO instrumento (codigo, descripcion, fk_id_marca, modelo, precio, stock, fk_id_estado) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection con = DatabaseConection.getConnection();
-        PreparedStatement psInstrumento = con.prepareStatement(sqlInstrumento)) {
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement psInstrumento = con.prepareStatement(sqlInstrumento)) {
 
             psInstrumento.setString(1, i.getCodigo());
             psInstrumento.setString(2, i.getDescripcion());
@@ -214,7 +214,7 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
     public void actualizar(Instrumento i) throws PersistenciaException{
         String sqlInstrumento = "UPDATE instrumento SET descripcion = ?, fk_id_marca = ?, modelo = ?, precio = ?, stock = ?, fk_id_estado = ? WHERE codigo = ?";
 
-        try (Connection con = DatabaseConection.getConnection();
+        try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement psInstrumento = con.prepareStatement(sqlInstrumento)) {
 
             psInstrumento.setString(1, i.getDescripcion());
@@ -306,8 +306,8 @@ public class DatabaseInstrumentoDao implements InstrumentoDao {
     public void eliminar(Instrumento i) throws PersistenciaException {
         String sqlInstrumento = "DELETE FROM instrumento WHERE codigo = ?";
 
-        try (Connection con = DatabaseConection.getConnection();
-        PreparedStatement psInstrumento = con.prepareStatement(sqlInstrumento)) {
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement psInstrumento = con.prepareStatement(sqlInstrumento)) {
 
             if (i instanceof Cuerda) {
                 Cuerda c = (Cuerda) i;
