@@ -40,7 +40,7 @@
          <children>
             <Button fx:id="btnInsertar" mnemonicParsing="false" onAction="#insertarInstrumento" text="Insertar" />
             <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editarInstrumento" text="Editar" />
-            <Button fx:id="btnEliminar" mnemonicParsing="false" text="Eliminar" />
+            <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarInstrumento" text="Eliminar" />
          </children>
          <BorderPane.margin>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />

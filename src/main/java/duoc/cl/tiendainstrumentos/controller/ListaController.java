@@ -17,6 +17,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Optional;
 
 public class ListaController {
     @FXML private TableView<Instrumento> tblInstrumentos;
@@ -130,6 +131,24 @@ public class ListaController {
             e.printStackTrace();
             mostrarError("No se pudo abrir el formulario. " + e.getMessage());
         }
+    }
+
+    @FXML
+    private void eliminarInstrumento() throws PersistenciaException {
+        Instrumento seleccionado = tblInstrumentos.getSelectionModel().getSelectedItem();
+
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Confirmación");
+        alerta.setHeaderText("¿Deseas eliminar el instrumento " + seleccionado.getCodigo() + "?");
+        alerta.setContentText("Esta acción no se puede deshacer.");
+
+        Optional<ButtonType> resultado = alerta.showAndWait();
+
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            InstrumentoRepository.eliminarInstrumento(seleccionado);
+            InstrumentoRepository.cargarInstrumentos();
+        }
+
     }
 
     private void mostrarError(String mensaje) {
