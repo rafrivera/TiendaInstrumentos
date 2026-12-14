@@ -1,6 +1,7 @@
 package duoc.cl.tiendainstrumentos.dao;
 
 import duoc.cl.tiendainstrumentos.database.DatabaseConnection;
+import duoc.cl.tiendainstrumentos.exception.PersistenciaException;
 import duoc.cl.tiendainstrumentos.model.*;
 
 import java.sql.Connection;

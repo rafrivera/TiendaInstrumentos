@@ -1,6 +1,6 @@
 package duoc.cl.tiendainstrumentos.controller;
 
-import duoc.cl.tiendainstrumentos.dao.PersistenciaException;
+import duoc.cl.tiendainstrumentos.exception.PersistenciaException;
 import duoc.cl.tiendainstrumentos.model.Instrumento;
 import duoc.cl.tiendainstrumentos.repository.InstrumentoRepository;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -16,7 +16,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.sql.SQLException;
 import java.util.Optional;
 
 public class ListaController {
@@ -136,6 +135,11 @@ public class ListaController {
     @FXML
     private void eliminarInstrumento() throws PersistenciaException {
         Instrumento seleccionado = tblInstrumentos.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarError("Selecciona un instrumento para eliminar.");
+            return;
+        }
 
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
         alerta.setTitle("Confirmación");

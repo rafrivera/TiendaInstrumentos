@@ -62,4 +62,9 @@ public class Cuerda extends Instrumento implements Descontable{
 
         return this.getPrecio() - (this.getPrecio() * (porcentaje / 100));
     }
+
+    @Override
+    public String getRutaIcono(){
+        return "/duoc/cl/tiendainstrumentos/icons/cuerda.png";
+    }
 }

@@ -72,4 +72,5 @@ public abstract class Instrumento {
     }
 
     public abstract double calcularCostoMantencion();
+    public abstract String getRutaIcono();
 }

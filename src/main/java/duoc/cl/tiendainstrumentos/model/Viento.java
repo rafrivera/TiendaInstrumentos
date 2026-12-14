@@ -44,4 +44,9 @@ public class Viento extends Instrumento {
             return 20000;
         }
     }
+
+    @Override
+    public String getRutaIcono(){
+        return "/duoc/cl/tiendainstrumentos/icons/viento.png";
+    }
 }

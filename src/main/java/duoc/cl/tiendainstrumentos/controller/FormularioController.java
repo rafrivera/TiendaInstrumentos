@@ -1,7 +1,7 @@
 package duoc.cl.tiendainstrumentos.controller;
 
-import duoc.cl.tiendainstrumentos.dao.InstrumentoInvalidoException;
-import duoc.cl.tiendainstrumentos.dao.PersistenciaException;
+import duoc.cl.tiendainstrumentos.exception.InstrumentoInvalidoException;
+import duoc.cl.tiendainstrumentos.exception.PersistenciaException;
 import duoc.cl.tiendainstrumentos.model.*;
 import duoc.cl.tiendainstrumentos.repository.InstrumentoRepository;
 import duoc.cl.tiendainstrumentos.repository.MarcaRepository;
@@ -441,7 +441,8 @@ public class FormularioController {
 
             return seleccionada;
         } else {
-            String nombreNuevaMarca = txtMarca.getText() == null ? "" : txtMarca.getText().trim();
+            // Detecta varios espacios y los remplaza con solo un espacio
+            String nombreNuevaMarca = txtMarca.getText().trim().replaceAll("\\s+", " ");
 
             if (nombreNuevaMarca.isEmpty()) {
                 throw new InstrumentoInvalidoException("La marca no puede estar vacia");

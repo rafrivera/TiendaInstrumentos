@@ -1,6 +1,7 @@
 package duoc.cl.tiendainstrumentos.dao;
 
 import duoc.cl.tiendainstrumentos.database.DatabaseConnection;
+import duoc.cl.tiendainstrumentos.exception.PersistenciaException;
 import duoc.cl.tiendainstrumentos.model.Marca;
 
 import java.sql.*;
@@ -46,6 +47,8 @@ public class DatabaseMarcaDao implements MarcaDao {
             if (filas == 0) {
                 throw new PersistenciaException("No se pudo registrar la marca");
             }
+
+
 
             // Crea un objeto de clase Marca con el ID generado automaticamente en MySQL
             try (ResultSet generatedKeys = ps.getGeneratedKeys()) {

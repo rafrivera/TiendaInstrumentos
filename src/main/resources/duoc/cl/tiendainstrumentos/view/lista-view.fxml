@@ -13,7 +13,6 @@
    <center>
       <TableView fx:id="tblInstrumentos" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <columns>
-            <TableColumn prefWidth="28.000000774860382" />
           <TableColumn fx:id="colCodigo" prefWidth="74.39996337890625" text="Codigo" />
           <TableColumn fx:id="colDescripcion" prefWidth="148.8000030517578" text="Descripción" />
             <TableColumn fx:id="colMarca" prefWidth="82.4000244140625" text="Marca" />

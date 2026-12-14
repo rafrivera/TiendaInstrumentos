@@ -2,7 +2,7 @@ package duoc.cl.tiendainstrumentos.repository;
 
 import duoc.cl.tiendainstrumentos.dao.DatabaseInstrumentoDao;
 import duoc.cl.tiendainstrumentos.dao.InstrumentoDao;
-import duoc.cl.tiendainstrumentos.dao.PersistenciaException;
+import duoc.cl.tiendainstrumentos.exception.PersistenciaException;
 import duoc.cl.tiendainstrumentos.model.Instrumento;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

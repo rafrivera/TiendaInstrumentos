@@ -1,4 +1,4 @@
-package duoc.cl.tiendainstrumentos.dao;
+package duoc.cl.tiendainstrumentos.exception;
 
 public class PersistenciaException extends RuntimeException {
     public PersistenciaException(String message) {

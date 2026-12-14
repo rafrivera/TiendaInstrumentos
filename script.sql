@@ -14,7 +14,8 @@ CREATE TABLE marca (
 	id_marca		INT AUTO_INCREMENT,
 	nombre_marca	VARCHAR(30)		NOT NULL,
 	
-	CONSTRAINT pk_marca PRIMARY KEY (id_marca)
+	CONSTRAINT pk_marca PRIMARY KEY (id_marca),
+    CONSTRAINT un_marca UNIQUE (nombre_marca)
 );
 
 CREATE TABLE material_cuerpo (
