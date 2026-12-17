@@ -419,7 +419,7 @@ public class FormularioController {
     private void mostrarError(String mensaje) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
-        alert.setHeaderText("Valor inválido");
+        alert.setHeaderText("Error");
         alert.setContentText(mensaje);
         alert.showAndWait();
     }
